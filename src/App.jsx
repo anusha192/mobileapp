@@ -14,8 +14,7 @@ const App = () => {
     <Router>
       <div className='min-h-screen bg-gray-900 font-sans text-white'>
         <Navbar/>
-        {/* <Searchfilter/> */}
-        {/* <Produtlist/> */}
+        
   
       
   
@@ -41,4 +40,5 @@ const App = () => {
 }
 
 export default App
+
 

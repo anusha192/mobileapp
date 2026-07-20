@@ -2,11 +2,11 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ChevronLeft, Tag, Zap, ShoppingCart } from "lucide-react";
 import { initialProducts } from "../components/data/produt";
-
+import { useCart } from "../context/Cartcontext";
 const Productdetails = () => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
-
+ const { addToCart } = useCart();  
   useEffect(() => {
     const foundProduct = initialProducts.find(
       (data) => data.id === Number(id)
@@ -83,10 +83,16 @@ const Productdetails = () => {
 
           {/* Buttons */}
           <div className="mt-8 space-y-4 flex flex-col">
-            <button className="w-full py-3 bg-pink-600 text-white font-bold rounded-full shadow-lg shadow-pink-800/50 cursor-pointer hover:bg-pink-700 transition duration-300 flex items-center justify-center space-x-2 uppercase tracking-wider">
-              <ShoppingCart className="w-6 h-6" />
-              <span>Add to Cart</span>
-            </button>
+         <button
+  onClick={() => addToCart(product)}
+  className="w-full py-3 bg-pink-600 text-white font-bold rounded-full shadow-lg shadow-pink-800/50 hover:bg-pink-700 transition duration-300 flex items-center justify-center gap-2 cursor-pointer"
+>
+  <ShoppingCart size={20} /> 
+  
+
+
+  <span>Add to Cart</span>
+</button> *
 
             <Link
               to="/"

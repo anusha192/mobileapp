@@ -42,10 +42,12 @@ const ProductCard = ({ product }) => {
 
           <button
           onClick={()=>addToCart(product)}
-           className="max-auto w-full py-3 bg-pink-600 text-white font-bold rounded-full shadow-lg shadow-pink-800/50 cursor-pointer hover:bg-pink-700 transition duration-300 flex items-center justify-center space-x-2 transform hover:ring-4 hover:ring-pink-600/50 uppercase tracking-wider">
+           className="mx-auto w-full py-3 bg-pink-600 text-white font-bold rounded-full shadow-lg shadow-pink-800/50 cursor-pointer hover:bg-pink-700 transition duration-300 flex items-center justify-center space-x-2 transform hover:ring-4 hover:ring-pink-600/50 uppercase tracking-wider">
             <ShoppingCart className="w-5 h-5" />
             <span>Add to Cart</span>
           </button>
+
+     
         </div>
       </div>
     </>

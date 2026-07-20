@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useMemo, useState } from "react";
 import { initialProducts } from "../components/data/produt";
 
 const CartContext = createContext();
@@ -9,7 +9,7 @@ export const CartProvider = ({ children }) => {
 
   const addToCart = (product) => {
    setCart((prevCart)=>{
-    const eistingItem =prevCart.find((item)=>item.id===product.id);
+    const existingItem =prevCart.find((item)=>item.id===product.id);
     if(existingItem){
       return prevCart.map((item)=>
       item.id===product.id
@@ -27,8 +27,30 @@ export const CartProvider = ({ children }) => {
    });
   };
 
+  //remove item from cart
+const removeFromCart = (productId , removeAll=false)=>{
+  setCart((prevCart)=>{
+    const existingItem =prevCart.find((item)=>item.id===productId);
+     if(!existingItem) return prevCart;
+
+     if(removeAll || existingItem.quantity ===1){
+      return prevCart.filter((item)=> item.id !==productId);
+     }
+     else{
+      return prevCart.map((item)=>
+        item.id === productId
+        ?{...item,quantity: item.quantity -1}: item
+      )
+     }
+  
+
+   });
+}
+const clearCart=()=>setCart([]);
+const cartCount = useMemo(()=>cart.reduce((total,item)=>total+item.quantity,0),[cart]);
+const carttotal = useMemo(()=>cart.reduce((total,item)=>total+ item.price *item.quantity,0),[cart]);
   return (
-    <CartContext.Provider value={{ product, addToCart }}>
+    <CartContext.Provider value={{ product, addToCart,cart,removeFromCart, clearCart ,cartCount,carttotal }}>
       {children}
     </CartContext.Provider>
   );

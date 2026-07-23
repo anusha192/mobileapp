@@ -92,7 +92,7 @@ const Productdetails = () => {
 
 
   <span>Add to Cart</span>
-</button> *
+</button> 
 
             <Link
               to="/"

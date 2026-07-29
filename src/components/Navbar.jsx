@@ -8,7 +8,7 @@ const Navbar = () => {
   const { cartCount } = useCart();
 
   return (
-    <header className="sticky top-0 bg-gray-950/95 backdrop-blur-md text-white shadow-2xl shadow-gray-950/70 border-b border-pink-900 z-50">
+    <header className="sticky top-0 z-50 bg-gray-950/95 backdrop-blur-md text-white shadow-2xl shadow-gray-950/70 border-b border-pink-900 z-50">
       <div className="container mx-auto px-5 py-5 flex justify-between items-center">
         {/* Logo */}
         <Link to="/">

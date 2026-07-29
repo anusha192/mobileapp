@@ -2,7 +2,12 @@ import React from 'react'
 
 const Footer = () => {
   return (
-    <div>Footer</div>
+    <div>
+      <footer className='bg-gray-950 text-gray-500 text-center p-6 border-t border-gray-800 mt-8'>
+        <p className='yext-sm'>&copy; 2025 WDMTech Labs. All Right Reserved .| {" "}
+          <span className='text-pink-400 font-semibold'> Advanced E commerce simulation</span></p>
+      </footer>
+    </div>
   )
 }
 
